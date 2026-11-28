@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import ContactCta from "../../components/ContactCta.astro";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 
@@ -68,8 +67,6 @@ const filters = [
       </div>
     </div>
   </section>
-
-  <ContactCta />
 </BaseLayout>
 
 <script>
