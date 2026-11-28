@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vasanth-nm.github.io/portfolio/sitemap-index.xml

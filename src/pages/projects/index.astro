@@ -1,0 +1,101 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ContactCta from "../../components/ContactCta.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+const title = "Engineering Projects — Vasanthkumar N | CAD, FEA & IIoT";
+const description =
+  "Case studies from Vasanthkumar N: a digital twin for predictive maintenance, a fabricated heat recovery system, an RFID shop-floor tracking deployment and a non-Newtonian speed bump concept.";
+
+const filters = [
+  { value: "all", label: "All projects" },
+  { value: "cad-fea", label: "CAD & FEA" },
+  { value: "iiot", label: "IIoT & twins" },
+  { value: "industrial", label: "Industrial" },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h1>Engineering case studies, not just renders.</h1>
+      <p>
+        Each project below is documented the way an engineering review would ask for it:
+        the problem, the constraints, the approach, what was actually validated, and what I
+        would do differently next. These are student and early-career projects — I have
+        labelled the evidence honestly.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="all-projects">
+    <div class="wrap">
+      <div class="split-head">
+        <div class="section-head">
+          <p class="eyebrow">01 — Project index</p>
+          <h2 id="all-projects">All projects</h2>
+        </div>
+        <p id="project-count" class="mono" style="font-size: .7rem; color: var(--muted);" aria-live="polite">
+          {projects.length} projects shown
+        </p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by discipline">
+        {
+          filters.map((filter) => (
+            <button
+              class="filter-btn"
+              type="button"
+              data-filter={filter.value}
+              aria-pressed={filter.value === "all" ? "true" : "false"}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        {
+          projects.map((project) => (
+            <ProjectCard project={project} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-card]"));
+  const count = document.getElementById("project-count");
+
+  function applyFilter(filter: string) {
+    let visible = 0;
+
+    for (const card of cards) {
+      const show = filter === "all" || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    }
+
+    if (count) {
+      count.textContent = `${visible} project${visible === 1 ? "" : "s"} shown`;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all"));
+  }
+</script>

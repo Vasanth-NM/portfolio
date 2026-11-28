@@ -1,0 +1,185 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import SectionHead from "../components/SectionHead.astro";
+import SkillsGrid from "../components/SkillsGrid.astro";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import Credentials from "../components/Credentials.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { site, stats } from "../data/site";
+import { abs, url } from "../utils/url";
+import heroImage from "../assets/projects/heat_exchanger.jpg";
+
+const featured = (await getCollection("projects", ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const title = `${site.name} — Final-year Mechanical Engineering Student | CAD, FEA & IIoT`;
+const description =
+  "Portfolio of Vasanthkumar N, a final-year Mechanical Engineering student at Kamaraj College of Engineering & Technology. CAD, ANSYS FEA, IIoT telemetry, digital twins and hands-on industrial projects.";
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: `${site.name} — Engineering Portfolio`,
+  url: abs(),
+  description,
+  inLanguage: "en-IN",
+  author: { "@type": "Person", name: site.name },
+};
+---
+
+<BaseLayout title={title} description={description} image="og-image.jpg" schema={websiteSchema}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="availability">
+            <span class="dot" aria-hidden="true"></span>
+            {site.availability}
+          </p>
+
+          <h1 id="hero-heading">
+            Mechanical design, <span class="accent">instrumented.</span>
+          </h1>
+
+          <p class="hero-lede">
+            I'm <strong>{site.name}</strong>, a final-year Mechanical Engineering student at
+            {site.college}. I design mechanical systems in CAD, validate them with FEA — then
+            instrument them with sensors and telemetry to prove they work.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href={url(site.resume)}
+              download="Vasanthkumar-N-Resume.pdf"
+              data-resume-link
+            >
+              <Icon name="download" size={16} />
+              Download resume
+            </a>
+            <a class="btn btn-ghost" href={url("projects")}>
+              View projects
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="btn btn-ghost" href={`mailto:${site.email}`}>
+              <Icon name="mail" size={16} />
+              Email me
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><Icon name="map-pin" size={14} /> {site.location}</span>
+            <span><Icon name="graduation" size={14} /> B.E. Mechanical · Class of {site.graduation}</span>
+            <span><Icon name="wrench" size={14} /> Seeking design, manufacturing &amp; IIoT roles</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <span class="visual-tag">
+              <Icon name="spark" size={11} />
+              Selected project
+            </span>
+            <Image
+              src={heroImage}
+              alt="ANSYS thermal analysis of the compact shell-and-helical-coil heat recovery system"
+              widths={[480, 720, 960]}
+              sizes="(max-width: 980px) 90vw, 460px"
+              format="webp"
+              quality={82}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="visual-caption">
+              <span>ANSYS thermal study</span>
+              <span class="live">● Design validated</span>
+            </div>
+          </div>
+          <div class="visual-chips" aria-label="Project tools">
+            <span>Fusion 360</span>
+            <span>ANSYS</span>
+            <span>Thermal</span>
+            <span>Structural</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof" aria-label="Portfolio at a glance">
+        {
+          stats.map((stat) => (
+            <div class="proof-item">
+              <span class="value">{stat.value}</span>
+              <span class="label">{stat.label}</span>
+              <span class="detail">{stat.detail}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-heading">
+    <div class="wrap">
+      <div class="split-head">
+        <SectionHead
+          label="01 — Selected work"
+          title="Projects that connect design to data"
+          lede="Four engineering projects spanning parametric CAD, FEA validation, shop-floor telemetry and a physical prototype. Each one is written up as a case study, not a gallery card."
+          id="work-heading"
+        />
+        <a class="text-link" href={url("projects")}>
+          All projects
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <SectionHead
+        label="02 — Capabilities"
+        title="What I work with"
+        lede="A working toolkit, described honestly: what I have used in a project or certification, and how confident I am with it."
+        id="skills-heading"
+      />
+      <SkillsGrid />
+    </div>
+  </section>
+
+  <section id="experience" class="section scroll-mt" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <SectionHead
+        label="03 — Experience"
+        title="Shop floor and plant exposure"
+        lede="Two industrial exposures that shaped how I think about design: one live IoT deployment and one paint-shop internship."
+        id="experience-heading"
+      />
+      <ExperienceTimeline />
+    </div>
+  </section>
+
+  <section id="credentials" class="section scroll-mt" aria-labelledby="credentials-heading">
+    <div class="wrap">
+      <SectionHead
+        label="04 — Credentials"
+        title="Certifications, awards and memberships"
+        lede="Coursework and certifications that back up the project work, plus technical-symposium awards."
+        id="credentials-heading"
+      />
+      <Credentials />
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

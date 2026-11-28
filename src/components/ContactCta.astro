@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+---
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2>Hiring for a 2027 graduate role or internship?</h2>
+        <p>
+          I am looking for entry-level Design, Manufacturing or Industrial IoT work where
+          I can learn from experienced engineers and contribute from day one. My resume,
+          project details and references are ready.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href={url("contact")}>
+          <Icon name="mail" size={16} />
+          Contact me
+        </a>
+        <a class="btn btn-ghost" href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">
+          <Icon name="download" size={16} />
+          Resume PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

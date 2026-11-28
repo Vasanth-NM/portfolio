@@ -1,0 +1,185 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import SkillsGrid from "../components/SkillsGrid.astro";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import Credentials from "../components/Credentials.astro";
+import Pillars from "../components/Pillars.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+
+const title = `About ${site.name} — Mechanical Engineering Student`;
+const description =
+  "About Vasanthkumar N: a final-year Mechanical Engineering student at Kamaraj College of Engineering & Technology, working across CAD, ANSYS FEA, industrial IoT and digital twins.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>An engineer in training, with a bias toward building.</h1>
+      <p>
+        I am in my final year of B.E. Mechanical Engineering at {site.college}. My interest
+        sits where a design stops being a model and becomes a system that can be measured —
+        modelled in CAD, checked with FEA, then instrumented and observed in the real world.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-heading">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <h2 id="story-heading">The short version</h2>
+        <p>
+          My first serious project was a compact heat recovery system: a shell-and-helical-coil
+          heat exchanger designed in Fusion 360, checked in ANSYS, and then fabricated. Building
+          the physical prototype taught me something that CAD alone cannot — tolerances, sealing,
+          assembly order and the gap between a clean simulation and a working part.
+        </p>
+        <p>
+          That experience pulled me toward instrumentation. If a machine can be modelled, it can
+          also be sensed. Since then I have worked on an RFID shop-floor tracking system at
+          Pentagon Apparels, and I am currently developing a digital twin for predictive
+          maintenance as my final-year capstone — combining vibration and temperature sensing,
+          cloud telemetry, machine learning and a Unity 3D dashboard.
+        </p>
+
+        <h2>How I work</h2>
+        <p>
+          I try to keep the loop short: <strong>design → validate → instrument → reflect</strong>.
+          I would rather report a limitation honestly than present a render as a result. Each
+          project on this site is written with its constraints and open questions included,
+          because that is the part an interview can actually test.
+        </p>
+
+        <h2>Education</h2>
+        <div class="card list-block" style="margin-top: 1rem;">
+          <ul>
+            <li>
+              <span class="list-marker" aria-hidden="true"><Icon name="graduation" size={13} /></span>
+              <span>
+                <strong>B.E. Mechanical Engineering</strong>
+                <span>{site.college} · Madurai, Tamil Nadu</span>
+                <span>2023 – 2027 (expected) · Final year</span>
+              </span>
+            </li>
+            <li>
+              <span class="list-marker" aria-hidden="true"><Icon name="certificate" size={13} /></span>
+              <span>
+                <strong>Certifications alongside the degree</strong>
+                <span>NPTEL Elite (Product Design & Manufacturing), CATIA V5, Advanced Creo, CNC programming and IIoT training.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>Where I am headed</h2>
+        <p>
+          I am looking for a 2027 graduate role or internship in
+          <strong>Design Engineering</strong>, <strong>Manufacturing Engineering</strong> or
+          <strong>Industrial IoT / Smart Manufacturing</strong>. I want to work on real products
+          with engineers who care about validation, and I am open to relocating across India.
+        </p>
+        <p>
+          The fastest way to assess fit is a conversation and a walkthrough of the projects.
+          My resume is one click away, and I answer email directly.
+        </p>
+
+        <div class="hero-actions" style="margin-top: 1.25rem;">
+          <a class="btn btn-primary" href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">
+            <Icon name="download" size={16} />
+            Download resume
+          </a>
+          <a class="btn btn-ghost" href={url("contact")}>
+            <Icon name="mail" size={16} />
+            Get in touch
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="profile-top">
+          <span class="profile-monogram" aria-hidden="true">{site.monogram}</span>
+        </div>
+        <div class="profile-body">
+          <h2>{site.name}</h2>
+          <p class="role">{site.role}</p>
+
+          <div class="profile-facts">
+            <div><Icon name="graduation" size={14} /><span>{site.degree}<br />{site.college}</span></div>
+            <div><Icon name="calendar" size={14} /><span>Class of {site.graduation} · Final year</span></div>
+            <div><Icon name="map-pin" size={14} /><span>{site.location}<br />{site.relocation}</span></div>
+            <div><Icon name="wrench" size={14} /><span>Seeking: {site.seeking.join(", ")}</span></div>
+          </div>
+
+          <div class="profile-actions">
+            <a class="btn btn-primary btn-sm btn-block" href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">
+              <Icon name="download" size={14} />
+              Resume
+            </a>
+            <a class="btn btn-ghost btn-sm btn-block" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="linkedin" size={14} />
+              LinkedIn
+            </a>
+            <a class="btn btn-ghost btn-sm btn-block" href={site.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={14} />
+              GitHub
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approach-heading">
+    <div class="wrap">
+      <SectionHead
+        label="Approach"
+        title="Three habits I am building"
+        lede="The through-line across the projects: model it, check it, then measure it."
+        id="approach-heading"
+      />
+      <Pillars />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-skills">
+    <div class="wrap">
+      <SectionHead
+        label="Capabilities"
+        title="Skills, with an honest level"
+        lede="Tools I have used in a project, certification or coursework — and where I would place myself today."
+        id="about-skills"
+      />
+      <SkillsGrid />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-experience">
+    <div class="wrap">
+      <SectionHead
+        label="Experience"
+        title="Industrial exposure"
+        lede="A live IoT deployment on an apparel shop floor, and a paint-shop internship at a construction-equipment manufacturer."
+        id="about-experience"
+      />
+      <ExperienceTimeline />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-credentials">
+    <div class="wrap">
+      <SectionHead
+        label="Credentials"
+        title="Certifications and awards"
+        lede="Validated competencies and technical-symposium results."
+        id="about-credentials"
+      />
+      <Credentials />
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+
+const year = "2026";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={url("")} aria-label={`${site.name} — home`}>
+          <span class="brand-mark" aria-hidden="true">{site.monogram}</span>
+          <span class="brand-text">
+            <strong>{site.name}</strong>
+            <span>Mechanical · CAD · IIoT</span>
+          </span>
+        </a>
+        <p>
+          Final-year Mechanical Engineering student building at the intersection of
+          precision design and Industry 4.0. Open to 2027 graduate roles and internships.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href={url("projects")}>Projects</a></li>
+          <li><a href={url("about")}>About</a></li>
+          <li><a href={url("#experience")}>Experience</a></li>
+          <li><a href={url("#credentials")}>Credentials</a></li>
+          <li><a href={url("contact")}>Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <Icon name="external" size={12} />
+            </a>
+          </li>
+          <li>
+            <a href={site.github} target="_blank" rel="noopener noreferrer">
+              GitHub <Icon name="external" size={12} />
+            </a>
+          </li>
+          <li><a href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">Download resume</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {site.name} · {site.location}</span>
+      <span>Designed &amp; built with Astro · <a href={site.repo} target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </div>
+</footer>

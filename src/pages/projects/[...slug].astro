@@ -1,0 +1,159 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import ContactCta from "../../components/ContactCta.astro";
+import { site } from "../../data/site";
+import { abs, url } from "../../utils/url";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next: projects[index + 1] ?? projects[0],
+    },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+const title = `${data.title} — ${site.name}`;
+const description = data.seoDescription ?? data.summary;
+
+const caseSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: data.title,
+  description,
+  url: abs(`projects/${project.id}`),
+  author: { "@type": "Person", name: site.name },
+  dateCreated: data.year,
+  about: data.categoryLabel,
+  keywords: data.tools.join(", "),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: abs() },
+    { "@type": "ListItem", position: 2, name: "Projects", item: abs("projects") },
+    { "@type": "ListItem", position: 3, name: data.title, item: abs(`projects/${project.id}`) },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  schema={[caseSchema, breadcrumbSchema]}
+>
+  <article>
+    <header class="case-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href={url("")}>Home</a>
+          <span aria-hidden="true">/</span>
+          <a href={url("projects")}>Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{data.categoryLabel}</span>
+        </nav>
+
+        <h1>{data.title}</h1>
+
+        <div class="case-meta">
+          <span class="type">{data.type}</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>{data.year}</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>{data.status}</span>
+        </div>
+
+        <p class="case-summary">{data.summary}</p>
+
+        <div class="case-hero-image">
+          <Image
+            src={data.hero}
+            alt={data.heroAlt}
+            widths={[640, 1100, 1600]}
+            sizes="(max-width: 1120px) 92vw, 1120px"
+            format="webp"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap case-layout">
+      <div>
+        <div class="metric-grid" aria-label="Project scope at a glance">
+          {
+            data.metrics.map((metric) => (
+              <div class="metric">
+                <span class="value">{metric.value}</span>
+                <span class="label">{metric.label}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <nav class="case-nav" aria-label="More projects">
+          <a href={url("projects")}>
+            <span>Index</span>
+            <strong>← All projects</strong>
+          </a>
+          <a href={url(`projects/${next.id}`)}>
+            <span>Next project</span>
+            <strong>{next.data.title} →</strong>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="case-side" aria-label="Project details">
+        <div class="side-block">
+          <h2>Tools used</h2>
+          <div class="tag-row">
+            {data.tools.map((tool) => <span class="tag">{tool}</span>)}
+          </div>
+        </div>
+
+        {
+          data.role && (
+            <div class="side-block">
+              <h2>Context</h2>
+              <p style="font-size: .8rem; color: var(--text-2); line-height: 1.6;">{data.role}</p>
+              {data.duration && <p style="font-size: .74rem; color: var(--muted); margin-top: .35rem;">{data.duration}</p>}
+            </div>
+          )
+        }
+
+        <div class="side-block">
+          <h2>Discuss this project</h2>
+          <p style="font-size: .78rem; color: var(--muted); line-height: 1.6; margin-bottom: .7rem;">
+            Happy to walk through the CAD files, test setup or code in an interview.
+          </p>
+          <a class="btn btn-primary btn-block btn-sm" href={`mailto:${site.email}?subject=${encodeURIComponent(`Question about: ${data.title}`)}`}>
+            <Icon name="mail" size={14} />
+            Email me
+          </a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <ContactCta />
+</BaseLayout>

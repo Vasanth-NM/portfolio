@@ -1,0 +1,101 @@
+---
+import Icon from "./Icon.astro";
+import { nav, site } from "../data/site";
+import { url } from "../utils/url";
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+function isActive(href: string): boolean {
+  // In-page anchors (e.g. /#experience) never mark a nav item as current.
+  if (href.startsWith("/#")) return false;
+  const target = url(href).replace(/\/+$/, "");
+  const current = pathname === "/" ? "" : pathname;
+  // Keep a parent section (e.g. /projects) active on its detail pages.
+  return current === target || current.startsWith(`${target}/`);
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={url("")} aria-label={`${site.name} — home`}>
+      <span class="brand-mark" aria-hidden="true">{site.monogram}</span>
+      <span class="brand-text">
+        <strong>{site.name}</strong>
+        <span>Mechanical · CAD · IIoT</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      {
+        nav.map((item) => (
+          <a
+            class="nav-link"
+            href={url(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+        title="Switch theme"
+      >
+        <span class="theme-icon theme-icon-moon"><Icon name="moon" size={17} /></span>
+        <span class="theme-icon theme-icon-sun"><Icon name="sun" size={17} /></span>
+        <span class="visually-hidden">Toggle colour theme</span>
+      </button>
+
+      <a
+        class="btn btn-primary btn-sm"
+        href={url(site.resume)}
+        download="Vasanthkumar-N-Resume.pdf"
+        data-resume-link
+      >
+        <Icon name="download" size={15} />
+        <span>Resume</span>
+      </a>
+
+      <button
+        class="icon-btn menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <svg class="menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" />
+        </svg>
+        <svg class="menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+        </svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-open="false">
+    <div class="wrap mobile-menu-inner">
+      {
+        nav.map((item) => (
+          <a href={url(item.href)}>
+            <span>{item.label}</span>
+            <Icon name="chevron-right" size={16} />
+          </a>
+        ))
+      }
+      <a class="btn btn-primary" href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">
+        <Icon name="download" size={16} />
+        <span>Download resume</span>
+      </a>
+    </div>
+  </div>
+</header>

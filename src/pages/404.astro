@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+---
+
+<BaseLayout
+  title={`Page not found — ${site.name}`}
+  description="That page does not exist. Head back to the portfolio home or browse the engineering projects."
+  noindex
+>
+  <section class="not-found">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1>This page has not been modelled yet.</h1>
+      <p>
+        The address may be mistyped, or the page may have moved. The work, about and contact
+        pages are all still here.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={url("")}>Back to home</a>
+        <a class="btn btn-ghost" href={url("projects")}>Browse projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

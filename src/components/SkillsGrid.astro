@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import { skillGroups } from "../data/site";
+---
+
+<div class="skills-grid">
+  {
+    skillGroups.map((group) => (
+      <div class="card skill-group">
+        <div class="skill-group-head">
+          <span class="skill-icon" aria-hidden="true">
+            <Icon name={group.icon as any} size={16} />
+          </span>
+          <h3>{group.title}</h3>
+        </div>
+        <p>{group.description}</p>
+        <div class="skill-list">
+          {group.skills.map((skill) => (
+            <div class="skill-row">
+              <span>{skill.name}</span>
+              <span class="level">{skill.level}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

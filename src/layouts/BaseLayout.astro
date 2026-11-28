@@ -1,0 +1,190 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import { abs, url } from "../utils/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article" | "profile";
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = `${site.name} — Mechanical Engineering Student | CAD, FEA & IIoT`,
+  description = site.intro,
+  image = "og-image.jpg",
+  type = "website",
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const canonicalPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, Astro.site).href;
+const ogImage = abs(image);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Mechanical Engineering Student",
+  description: site.intro,
+  url: abs(),
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Madurai",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: site.college,
+  },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: [
+    "Mechanical Engineering",
+    "3D CAD",
+    "ANSYS FEA",
+    "Industrial IoT",
+    "Digital Twins",
+    "Predictive Maintenance",
+  ],
+};
+
+const schemas = [personSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={`${site.name} — Portfolio`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070c15" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <link rel="apple-touch-icon" href={url("apple-touch-icon.png")} />
+    <link rel="manifest" href={url("site.webmanifest")} />
+    <link rel="sitemap" href={url("sitemap-index.xml")} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Theme toggle
+      const root = document.documentElement;
+      const themeBtn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+      function syncThemeButton() {
+        if (!themeBtn) return;
+        const isDark = root.dataset.theme === "dark";
+        themeBtn.setAttribute("aria-pressed", String(isDark));
+        themeBtn.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+        themeBtn.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+      }
+
+      syncThemeButton();
+
+      themeBtn?.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        root.style.colorScheme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch (_) {
+          /* storage unavailable — theme still applies for this page */
+        }
+        syncThemeButton();
+      });
+
+      // Mobile navigation
+      const menuBtn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      const menu = document.getElementById("mobile-menu");
+
+      function setMenu(open: boolean) {
+        if (!menu || !menuBtn) return;
+        menu.hidden = !open;
+        menu.dataset.open = String(open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      }
+
+      menuBtn?.addEventListener("click", () => {
+        const open = menuBtn.getAttribute("aria-expanded") !== "true";
+        setMenu(open);
+      });
+
+      menu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenu(false);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!menu || !menuBtn) return;
+        const target = event.target as Node;
+        if (!menu.contains(target) && !menuBtn.contains(target)) setMenu(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 980) setMenu(false);
+      });
+    </script>
+  </body>
+</html>

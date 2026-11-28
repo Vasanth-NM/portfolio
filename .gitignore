@@ -1,9 +1,29 @@
-# Temporary & Cache files
+# Build output & dependencies
+node_modules/
+dist/
+.astro/
+
+# Private documents (kept locally, never deployed or committed)
+/documents/
+/_private/
+/Resume.docx
+/Resume*.pdf
+*.docx
+# The single public hiring resume is part of the site
+!/public/resume.pdf
+
+# Temporary & cache files
 ~$*.*
 *.tmp
 *.log
 .DS_Store
 Thumbs.db
 desktop.ini
-err.txt
-out.txt
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Legacy single-file site (reference only)
+/legacy/

@@ -1,59 +1,92 @@
-# Vasanthkumar N — Portfolio Website
+# Vasanthkumar N — Engineering Portfolio
 
-> **Mechanical Engineer & IIoT Specialist**  
-> *B.E. Mechanical Engineering (2023–2027) • Kamaraj College of Engineering & Technology*  
-> 🌐 **Live Website:** [https://vasanth-nm.github.io/portfolio](https://vasanth-nm.github.io/portfolio)
+> **Final-year Mechanical Engineering student** · CAD & FEA · Industry 4.0 / IIoT
+> *"Mechanical design, instrumented."*
 
----
-
-## 🚀 Overview
-
-A personal engineering portfolio showcasing projects, simulations, certifications, and research at the intersection of:
-* **3D CAD Parametric Design & FEA Simulation** (Creo, CATIA V5, Fusion 360, ANSYS)
-* **Industrial IoT (IIoT) & Digital Twins** (ESP8266, Vibration Telemetry, Random Forest ML, Unity 3D)
-* **Smart Manufacturing & Quality Control** (CNC, GD&T, Metrology)
+Live site: **https://vasanth-nm.github.io/portfolio/**
 
 ---
 
-## 🎨 Key Features
+## What this is
 
-* **Interactive 3D Viewport:** Live Three.js interactive topological Klein Bottle surface with real-time drag-to-rotate and wireframe toggle.
-* **Claymorphic & Glassmorphic UI:** Custom modern glass aesthetic with liquid active navigation pill.
-* **Dark / Light Mode:** Fully synchronized theme toggle with persistent preferences.
-* **Interactive Project Showcase:** Category filter tabs with detail modals for technical breakdowns.
-* **Direct Resume Access:** One-click PDF resume download with automatic cache-busting.
+A branded, static engineering portfolio built with **Astro**. It replaces the previous single-file HTML site with:
 
----
+- A technical-precision visual system (light + dark), self-hosted fonts, no CSS/JS CDNs.
+- Four real **case-study pages** with context, constraints, validation and next steps.
+- Recruiter-first information architecture: availability, target roles, resume and contact above the fold.
+- Per-page metadata, canonical URLs, JSON-LD (`Person`, `WebSite`, `CreativeWork`, `BreadcrumbList`), sitemap, robots and a web manifest.
+- Accessible navigation, skip link, focus states, reduced-motion support and labelled forms.
+- Optimised responsive images (WebP, `srcset`) generated at build time.
 
-## 📂 Project Structure
+## Stack
 
-```plaintext
-Resume Building/
-├── assets/
-│   ├── projects/                  # Project imagery (CAD, ANSYS, IIoT)
-│   ├── sections/                  # Full-resolution screenshots of all website sections
-│   ├── portfolio_showcase.jpg     # Social sharing banner (OpenGraph)
-│   └── portfolio_live_ui.png      # Portfolio interface preview
-├── documents/                     # Academic files & document variations
-│   ├── Resume hard.docx
-│   ├── Resume hard.pdf
-│   ├── Resume soft.docx
-│   └── assignment.docx
-├── index.html                     # Main webpage entry point
-├── styles.css                     # Custom styling & claymorphism effects
-├── script.js                      # 3D canvas rendering, filters & modals
-├── Resume.pdf                     # Primary resume PDF (linked to live website)
-├── Resume_soft.pdf                # Soft copy PDF
-├── Resume.docx                    # Source Word document
-├── push_to_github.bat             # 1-click script to push local updates to GitHub
-└── README.md                      # Repository overview & documentation
+| Layer | Choice |
+|---|---|
+| Framework | Astro 5 (static output) |
+| Content | Astro content collections (`src/content/projects/*.md`) |
+| Styling | Hand-written CSS design system (`src/styles/global.css`) |
+| Fonts | `@fontsource-variable` — Inter + Plus Jakarta Sans, self-hosted |
+| Images | `astro:assets` + sharp (WebP, responsive widths) |
+| Hosting | GitHub Pages project site (`/portfolio`) |
+| CI/CD | GitHub Actions (`withastro/action` + `deploy-pages`) |
+
+## Commands
+
+```bash
+npm install        # install dependencies
+npm run dev        # dev server at http://localhost:4321/portfolio/
+npm run build      # production build to dist/
+npm run preview    # preview the production build
+npm run assets     # regenerate favicons and the 1200×630 OG image
 ```
 
----
+## Structure
 
-## 📬 Contact & Connect
+```text
+.
+├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── public/                        # served as-is: resume, icons, OG image, robots, manifest
+├── scripts/generate-assets.mjs    # favicon / manifest icons / OG image generation
+├── src/
+│   ├── assets/projects/           # source project imagery (optimised at build)
+│   ├── components/                # Header, Footer, cards, section building blocks
+│   ├── content/projects/          # four project case studies (Markdown)
+│   ├── data/site.ts               # profile, skills, experience, credentials (single source)
+│   ├── layouts/BaseLayout.astro   # head, SEO, JSON-LD, theme, navigation
+│   ├── pages/                      # index, about, contact, projects, 404
+│   ├── styles/global.css
+│   └── utils/url.ts               # base-path-safe link helpers
+├── astro.config.mjs               # site + base: /portfolio
+└── legacy/                        # previous site, local reference only (git-ignored)
+```
 
-* **Email:** [vasanth19102005@gmail.com](mailto:vasanth19102005@gmail.com)
-* **Phone / WhatsApp:** +91 6369797334
-* **LinkedIn:** [vasanthkumarn1910](https://www.linkedin.com/in/vasanthkumarn1910)
-* **GitHub:** [Vasanth-NM](https://github.com/Vasanth-NM)
+## Deploying
+
+1. Push to `main`; the workflow builds and deploys automatically.
+2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions** (one-time).
+3. The site is served at `https://vasanth-nm.github.io/portfolio/`.
+
+The `base: "/portfolio"` setting is required for a project site. All internal links must go through `url()` / `abs()` in `src/utils/url.ts` so they keep the prefix.
+
+## Editing content
+
+- **Projects** — edit or add a Markdown file in `src/content/projects/`. Front matter powers the cards, case-study header, metrics and social metadata. Set `featured: true` to show it on the home page.
+- **Profile, skills, experience, certifications** — edit `src/data/site.ts`.
+- **Resume** — replace `public/resume.pdf`. Keep it text-based and ATS-friendly.
+- **Images** — drop project images into `src/assets/projects/` and reference them relatively from the Markdown front matter (`../../assets/projects/file.jpg`).
+
+## Contact form
+
+The form posts to FormSubmit (`https://formsubmit.co/ajax/<email>`). The first submission on a new deployment triggers an activation email to that address; activate it once and subsequent messages flow through. If the request fails, the UI automatically offers a direct `mailto:` link. Validation happens client-side, with a honeypot field for basic bot filtering.
+
+## Privacy & security
+
+- `documents/`, `_private/` and all `.docx` files are git-ignored. Only `public/resume.pdf` is published.
+- Never commit the GitHub personal access token that was previously embedded in the local git remote. Use SSH or Git Credential Manager.
+- Do not add analytics or form keys to source; use environment variables if that changes.
+
+## Quality targets
+
+- Lighthouse: 95+ performance / accessibility / best practices / SEO on mobile.
+- LCP < 1.8 s, CLS < 0.05, initial JS < 100 KB gzip.
+- All primary functions verified in a browser: navigation, theme toggle, mobile menu, project filters, case-study links, resume download, copy-to-clipboard and form validation.

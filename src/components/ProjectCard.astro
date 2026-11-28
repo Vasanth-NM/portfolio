@@ -1,0 +1,55 @@
+---
+import Icon from "./Icon.astro";
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { url } from "../utils/url";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data, id } = project;
+---
+
+<article class="project-card" data-category={data.category} data-project-card>
+  <div class="project-media">
+    <Image
+      src={data.hero}
+      alt={data.heroAlt}
+      widths={[420, 640, 900]}
+      sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 33vw"
+      format="webp"
+      quality={78}
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="project-status">{data.status}</span>
+  </div>
+
+  <div class="project-body">
+    <div class="project-kicker">
+      <span class="type">{data.type}</span>
+      <span aria-hidden="true">·</span>
+      <span>{data.year}</span>
+    </div>
+
+    <h3 class="project-title">
+      <a href={url(`projects/${id}`)}>{data.title}</a>
+    </h3>
+
+    <p class="project-summary">{data.summary}</p>
+
+    <div class="tag-row">
+      {data.tools.slice(0, 4).map((tool) => <span class="tag">{tool}</span>)}
+    </div>
+  </div>
+
+  <div class="project-footer">
+    <span>{data.categoryLabel}</span>
+    <span class="go">
+      Case study
+      <Icon name="arrow-right" size={12} />
+    </span>
+  </div>
+</article>

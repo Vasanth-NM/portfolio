@@ -1,0 +1,385 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+
+const title = `Contact ${site.name} — Design, Manufacturing & IIoT Roles`;
+const description =
+  "Contact Vasanthkumar N, a final-year Mechanical Engineering student seeking 2027 graduate roles and internships in design engineering, manufacturing and industrial IoT.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: title,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  about: { "@type": "Person", name: site.name, email: `mailto:${site.email}` },
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about real engineering work.</h1>
+      <p>
+        I am seeking 2027 graduate roles and internships in design engineering, manufacturing
+        or industrial IoT. If you are hiring — or want to compare notes on a project — email is
+        the fastest route. I reply personally.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-heading" class="visually-hidden">Direct contact details</h2>
+
+        <div class="availability">
+          <span class="dot" aria-hidden="true"></span>
+          {site.availability}
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><Icon name="mail" size={16} /></span>
+            <div class="contact-body">
+              <span>Email</span>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </div>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy={site.email}
+              aria-label="Copy email address"
+              title="Copy email address"
+            >
+              <Icon name="copy" size={15} />
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><Icon name="phone" size={16} /></span>
+            <div class="contact-body">
+              <span>Phone / WhatsApp</span>
+              <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+            </div>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy={site.phone}
+              aria-label="Copy phone number"
+              title="Copy phone number"
+            >
+              <Icon name="copy" size={15} />
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><Icon name="linkedin" size={16} /></span>
+            <div class="contact-body">
+              <span>LinkedIn</span>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">vasanthkumarn1910</a>
+            </div>
+            <a class="copy-btn" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
+              <Icon name="external" size={15} />
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><Icon name="map-pin" size={16} /></span>
+            <div class="contact-body">
+              <span>Location</span>
+              <strong>{site.location}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem;">
+          <a class="btn btn-ghost btn-sm" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={15} />
+            WhatsApp
+          </a>
+          <a class="btn btn-ghost btn-sm" href={url(site.resume)} download="Vasanthkumar-N-Resume.pdf">
+            <Icon name="download" size={15} />
+            Resume PDF
+          </a>
+        </div>
+
+        <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="form-card">
+        <h2>Send a direct message</h2>
+        <p>Fields marked required. Your details are only used to reply.</p>
+
+        <form id="contact-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="form-name">Your name <span aria-hidden="true">*</span></label>
+              <input
+                id="form-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="80"
+                aria-describedby="form-name-error"
+              />
+              <p class="field-error" id="form-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="form-email">Your email <span aria-hidden="true">*</span></label>
+              <input
+                id="form-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                maxlength="120"
+                aria-describedby="form-email-error"
+              />
+              <p class="field-error" id="form-email-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="form-subject">Subject <span aria-hidden="true">*</span></label>
+            <input
+              id="form-subject"
+              name="subject"
+              type="text"
+              required
+              maxlength="120"
+              placeholder="Graduate role / internship / project question"
+              aria-describedby="form-subject-error"
+            />
+            <p class="field-error" id="form-subject-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="form-message">Message <span aria-hidden="true">*</span></label>
+            <textarea
+              id="form-message"
+              name="message"
+              rows="5"
+              required
+              maxlength="4000"
+              placeholder="Tell me about the role, team or project."
+              aria-describedby="form-message-error"
+            ></textarea>
+            <p class="field-error" id="form-message-error"></p>
+          </div>
+
+          <input type="hidden" name="_subject" value="Portfolio inquiry — vasanth-nm.github.io" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="form-honey">Leave this field empty</label>
+            <input id="form-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <button id="form-submit" class="btn btn-primary btn-block" type="submit">
+            <Icon name="mail" size={16} />
+            <span data-submit-text>Send message</span>
+          </button>
+
+          <p class="form-note">
+            Prefer email? Write to
+            <a href={`mailto:${site.email}`}>{site.email}</a>. The form is delivered by
+            FormSubmit; if it fails, the page will give you a direct mail link.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+  const submit = document.getElementById("form-submit") as HTMLButtonElement | null;
+  const submitText = submit?.querySelector<HTMLElement>("[data-submit-text]");
+  const copyStatus = document.getElementById("copy-status");
+
+  const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/vasanth19102005@gmail.com";
+  const DIRECT_EMAIL = "vasanth19102005@gmail.com";
+
+  const fields = {
+    name: document.getElementById("form-name") as HTMLInputElement | null,
+    email: document.getElementById("form-email") as HTMLInputElement | null,
+    subject: document.getElementById("form-subject") as HTMLInputElement | null,
+    message: document.getElementById("form-message") as HTMLTextAreaElement | null,
+  };
+
+  const errors = {
+    name: document.getElementById("form-name-error"),
+    email: document.getElementById("form-email-error"),
+    subject: document.getElementById("form-subject-error"),
+    message: document.getElementById("form-message-error"),
+  };
+
+  function setError(key: keyof typeof errors, message: string) {
+    const field = fields[key];
+    const error = errors[key];
+    if (field) {
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+    if (error) error.textContent = message;
+  }
+
+  function validate(): keyof typeof fields | null {
+    const name = fields.name?.value.trim() ?? "";
+    const email = fields.email?.value.trim() ?? "";
+    const subject = fields.subject?.value.trim() ?? "";
+    const message = fields.message?.value.trim() ?? "";
+
+    setError("name", "");
+    setError("email", "");
+    setError("subject", "");
+    setError("message", "");
+
+    if (name.length < 2) {
+      setError("name", "Please enter your name.");
+      return "name";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setError("email", "Please enter a valid email address.");
+      return "email";
+    }
+    if (subject.length < 3) {
+      setError("subject", "Please add a short subject.");
+      return "subject";
+    }
+    if (message.length < 10) {
+      setError("message", "Please write at least 10 characters.");
+      return "message";
+    }
+    return null;
+  }
+
+  (Object.keys(fields) as Array<keyof typeof fields>).forEach((key) => {
+    fields[key]?.addEventListener("input", () => setError(key, ""));
+  });
+
+  function showStatus(state: "success" | "error", html: string) {
+    if (!status) return;
+    status.dataset.state = state;
+    status.innerHTML = html;
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    const invalid = validate();
+    if (invalid) {
+      fields[invalid]?.focus();
+      return;
+    }
+
+    const formData = new FormData(form);
+    const honey = String(formData.get("_honey") ?? "");
+
+    // Honeypot: pretend success without sending anything.
+    if (honey) {
+      showStatus("success", "Thanks — your message has been received.");
+      form.reset();
+      return;
+    }
+
+    const payload: Record<string, string> = {
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      subject: String(formData.get("subject") ?? ""),
+      message: String(formData.get("message") ?? ""),
+      _subject: String(formData.get("_subject") ?? "Portfolio inquiry"),
+      _template: "table",
+      _captcha: "false",
+    };
+
+    if (submit) submit.disabled = true;
+    if (submitText) submitText.textContent = "Sending…";
+    showStatus("success", "Sending your message…");
+
+    try {
+      const response = await fetch(EMAIL_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(result.message || "The form service rejected the message.");
+      }
+
+      form.reset();
+      showStatus(
+        "success",
+        "Thanks — your message has been sent. I will reply to the email address you provided."
+      );
+    } catch (error) {
+      const subject = encodeURIComponent(payload.subject || "Portfolio inquiry");
+      const body = encodeURIComponent(`${payload.message}\n\n— ${payload.name} (${payload.email})`);
+      showStatus(
+        "error",
+        `The form could not send right now. Please <a href="mailto:${DIRECT_EMAIL}?subject=${subject}&body=${body}">email me directly</a> instead.`
+      );
+    } finally {
+      if (submit) submit.disabled = false;
+      if (submitText) submitText.textContent = "Send message";
+    }
+  });
+
+  // Copy-to-clipboard controls
+  function fallbackCopy(value: string): boolean {
+    try {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.dataset.copy ?? "";
+      let copied = false;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch (_) {
+        copied = fallbackCopy(value);
+      }
+
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? `Copied: ${value}`
+          : `Could not copy automatically. ${value}`;
+      }
+
+      const original = button.getAttribute("aria-label") ?? "Copy";
+      button.setAttribute("aria-label", copied ? "Copied" : "Copy failed");
+      window.setTimeout(() => button.setAttribute("aria-label", original), 1800);
+    });
+  });
+</script>
