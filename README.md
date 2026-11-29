@@ -45,6 +45,7 @@ npm run assets     # regenerate favicons and the 1200×630 OG image
 ```text
 .
 ├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── private/                       # resumes and personal documents (git-ignored)
 ├── public/                        # served as-is: resume, icons, OG image, robots, manifest
 ├── scripts/generate-assets.mjs    # favicon / manifest icons / OG image generation
 ├── src/
@@ -53,11 +54,13 @@ npm run assets     # regenerate favicons and the 1200×630 OG image
 │   ├── content/projects/          # four project case studies (Markdown)
 │   ├── data/site.ts               # profile, skills, experience, credentials (single source)
 │   ├── layouts/BaseLayout.astro   # head, SEO, JSON-LD, theme, navigation
-│   ├── pages/                      # index, about, contact, projects, 404
+│   ├── pages/                     # index, about, contact, projects, 404
 │   ├── styles/global.css
 │   └── utils/url.ts               # base-path-safe link helpers
+├── archive/                       # previous site and design exports (git-ignored)
 ├── astro.config.mjs               # site + base: /portfolio
-└── legacy/                        # previous site, local reference only (git-ignored)
+├── package.json
+└── tsconfig.json
 ```
 
 ## Deploying
@@ -81,7 +84,7 @@ The form posts to FormSubmit (`https://formsubmit.co/ajax/<email>`). The first s
 
 ## Privacy & security
 
-- `documents/`, `_private/` and all `.docx` files are git-ignored. Only `public/resume.pdf` is published.
+- `private/` holds resumes and personal documents; `archive/` holds the previous site and design exports. Both are git-ignored and never deployed. Only `public/resume.pdf` is published.
 - Never commit the GitHub personal access token that was previously embedded in the local git remote. Use SSH or Git Credential Manager.
 - Do not add analytics or form keys to source; use environment variables if that changes.
 

@@ -3,9 +3,9 @@ node_modules/
 dist/
 .astro/
 
-# Private documents (kept locally, never deployed or committed)
-/documents/
-/_private/
+# Private documents and local archives (kept locally, never deployed or committed)
+/private/
+/archive/
 /Resume.docx
 /Resume*.pdf
 *.docx
